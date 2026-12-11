@@ -25,6 +25,11 @@ async function dbConnect() {
   if (!cached.promise) {
     const opts = {
       bufferCommands: false,
+      // Cluster0 is shared by several D79 apps, so keep this app's share of connections small.
+      // appName labels these connections in Atlas.
+      appName: 'graduation',
+      maxPoolSize: 5,
+      maxIdleTimeMS: 60_000,
     };
 
     cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongooseInstance) => {
